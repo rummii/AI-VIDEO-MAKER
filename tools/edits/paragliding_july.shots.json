@@ -1,0 +1,92 @@
+{
+  "name": "paragliding_july",
+  "style": "siruma",
+  "music_start": 3.1,
+  "notes": "Hand-fixed: all 1.0x, exact 120s, drop at 32.65s on money shot",
+  "shots": [
+    {
+      "kind": "black",
+      "dur": 2.4,
+      "note": "intro"
+    },
+    {
+      "kind": "noise",
+      "dur": 0.5,
+      "note": "glitch"
+    },
+    {
+      "clip": "footage/IMG_5761.MOV",
+      "start": 2.0,
+      "end": 10.0,
+      "speed": 1.0,
+      "note": "action - rigging"
+    },
+    {
+      "clip": "footage/IMG_5761.MOV",
+      "start": 18.0,
+      "end": 24.0,
+      "speed": 1.0,
+      "note": "scenic - canopy up"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_5761.MOV",
+      "zoom": 2.6,
+      "start": 22.0,
+      "end": 22.5,
+      "speed": 1.0,
+      "note": "burst1"
+    },
+    {
+      "clip": "footage/IMG_5761.MOV",
+      "start": 38.0,
+      "end": 46.0,
+      "speed": 1.0,
+      "note": "action2 - first flight"
+    },
+    {
+      "clip": "footage/IMG_5761.MOV",
+      "start": 50.0,
+      "end": 54.0,
+      "speed": 1.0,
+      "note": "calm - bay"
+    },
+    {
+      "kind": "black",
+      "dur": 0.15,
+      "note": "flash"
+    },
+    {
+      "clip": "footage/IMG_5761.MOV",
+      "start": 60.0,
+      "end": 100.0,
+      "speed": 1.0,
+      "note": "MONEY - red canopy hold"
+    },
+    {
+      "clip": "footage/IMG_5761.MOV",
+      "start": 125.0,
+      "end": 175.45,
+      "speed": 1.0,
+      "note": "outro - final glide"
+    }
+  ],
+  "overlays": [
+    {
+      "kind": "intro_dark",
+      "start": 0.0,
+      "end": 2.4
+    },
+    {
+      "kind": "word",
+      "text": "ADRENALINE",
+      "start": 30.05,
+      "end": 33.05
+    },
+    {
+      "kind": "outro_url",
+      "start": 116.0,
+      "end": 120.0
+    }
+  ]
+}
