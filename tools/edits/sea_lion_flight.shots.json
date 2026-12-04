@@ -2,7 +2,7 @@
   "name": "sea_lion_flight",
   "style": "siruma",
   "music_start": 0.0,
-  "notes": "Hand-pinned 1.0x, exact 120s, Sea Lion drop on money hold, rotating word pop",
+  "notes": "Hand-pinned 1.0x, exact 120s, House July drop on money hold, ///ELEVATE word pop",
   "shots": [
     {
       "kind": "black",
@@ -90,7 +90,7 @@
     },
     {
       "kind": "word",
-      "text": "ADRENALINE",
+      "text": "ELEVATE",
       "start": 18.5,
       "end": 21.5
     },
@@ -99,5 +99,6 @@
       "start": 116.0,
       "end": 120.0
     }
-  ]
+  ],
+  "word_rotated": true
 }
