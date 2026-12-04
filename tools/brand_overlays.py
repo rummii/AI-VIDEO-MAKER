@@ -23,26 +23,52 @@ def _scaled(v, base, W):
 
 # ------------------------------------------------------------------ pieces
 def _word_png(text, W, H, brand, accent=True, sub=None):
-    """Kinetic word pop: big Archivo Black word, lime /// accent, optional sub line."""
+    """Kinetic word pop: Archivo Black tagline, lime /// accent, optional sub.
+
+    Long phrases from monitorgear.me wrap onto up to 3 centered lines at the
+    largest readable size; no outlines/strokes (brand standard).
+    """
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
-    disp = _font(brand["fonts"]["display"], _scaled(88, 88, W))
     col = brand["colors"]["white"]
-    # measure
-    tmp = d.textbbox((0, 0), text, font=disp)
-    tw = tmp[2] - tmp[0]
-    # auto-fit: shrink font if the text is wider than the frame allows
+    max_w = int(W * 0.90)
+    words = str(text).split()
+
+    def wrap(font, words):
+        lines, cur = [], ""
+        for word in words:
+            trial = (cur + " " + word).strip()
+            if d.textbbox((0, 0), trial, font=font)[2] <= max_w or not cur:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = word
+        if cur:
+            lines.append(cur)
+        return lines
+
     size = _scaled(88, 88, W)
-    while tw > W * 0.92 and size > 20:
-        size = int(size * 0.92)
+    chosen, lines = None, None
+    while size >= _scaled(26, 26, W):
         disp = _font(brand["fonts"]["display"], size)
-        tmp = d.textbbox((0, 0), text, font=disp)
-        tw = tmp[2] - tmp[0]
+        candidate = wrap(disp, words)
+        if len(candidate) <= 3 and all(
+                d.textbbox((0, 0), ln, font=disp)[2] <= max_w for ln in candidate):
+            chosen, lines = disp, candidate
+            break
+        size = int(size * 0.92)
+    if chosen is None:
+        chosen = _font(brand["fonts"]["display"], _scaled(26, 26, W))
+        lines = wrap(chosen, words)
+
+    line_h = int(chosen.size * 1.12)
     y = _scaled(300, 300, H)  # upper third, clear of reels UI
-    x = (W - tw) // 2
-    d.text((x, y), text, font=disp, fill=col)
+    widths = [d.textbbox((0, 0), ln, font=chosen)[2] for ln in lines]
+    x = (W - max(widths)) // 2
+    for i, ln in enumerate(lines):
+        lx = (W - widths[i]) // 2
+        d.text((lx, y + i * line_h), ln, font=chosen, fill=col)
     if accent:
-        # lime slashes above the word, left-aligned to it
         acc = _font(brand["fonts"]["display"], _scaled(54, 54, W))
         ab = d.textbbox((0, 0), "///", font=acc)
         ay = y - int((ab[3] - ab[1]) * 1.35)
@@ -50,7 +76,8 @@ def _word_png(text, W, H, brand, accent=True, sub=None):
     if sub:
         body = _font(brand["fonts"]["body"], _scaled(34, 34, W))
         sb = d.textbbox((0, 0), sub, font=body)
-        d.text(((W - (sb[2] - sb[0])) // 2, y + tmp[3] - tmp[1] + _scaled(24, 24, W)),
+        d.text(((W - (sb[2] - sb[0])) // 2,
+                y + len(lines) * line_h + _scaled(24, 24, W)),
                sub, font=body, fill=col)
     return img
 

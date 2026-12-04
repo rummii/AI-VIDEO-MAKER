@@ -225,6 +225,21 @@ def brand_margin():
 def cmd_build(args):
     shots_doc = json.load(open(args.shots))
     shots = shots_doc["shots"]
+    # Rotate word pops for hand-pinned plans too. Plans created by auto/stitch
+    # already carry a freshly rotated word, so only rotate when not flagged.
+    if not shots_doc.get("word_rotated"):
+        import word_rotation
+        existing = [o.get("text") for o in shots_doc.get("overlays", [])
+                    if o.get("kind") == "word"]
+        word = word_rotation.choose_word(getattr(args, "word", None))
+        replaced = 0
+        for o in shots_doc.get("overlays", []):
+            if o.get("kind") == "word":
+                o["text"] = word if replaced == 0 else word_rotation.choose_word(word)
+                replaced += 1
+        if replaced:
+            shots_doc["word_rotated"] = True
+            print(f"word pop: ///{word}" + (" (+more)" if replaced > 1 else ""))
     fmt = args.format
     if fmt not in ("9:16", "16:9", "both", "16:9-4k", "9:16-4k"):
         print("format must be 9:16, 16:9, both, 16:9-4k or 9:16-4k"); return 1
@@ -355,6 +370,7 @@ def cmd_auto(args):
         "notes": "\n".join(plan["notes"]["structure"]),
         "shots": plan["shots"],
         "overlays": plan["overlays"],
+        "word_rotated": True,   # build_plan already picked the next tagline
     }
     os.makedirs(EDITS, exist_ok=True)
     jpath = os.path.join(EDITS, f"{doc['name']}.shots.json")
@@ -420,6 +436,7 @@ def cmd_stitch(args):
         "notes": "\n".join(plan["notes"]["structure"]),
         "shots": plan["shots"],
         "overlays": plan["overlays"],
+        "word_rotated": True,   # build_plan already picked the next tagline
     }
     os.makedirs(EDITS, exist_ok=True)
     jpath = os.path.join(EDITS, f"{doc['name']}.shots.json")
@@ -446,6 +463,7 @@ def main():
     b.add_argument("--out", required=True)
     b.add_argument("--nobrand", action="store_true")
     b.add_argument("--sponsors", default=None, help="'auto' or comma-separated logo paths")
+    b.add_argument("--word", default=None, help="force a specific word pop instead of rotating")
     a = sub.add_parser("auto")
     a.add_argument("--clip", required=True, help="source clip(s), comma-separated")
     a.add_argument("--music", default=None)
@@ -456,6 +474,7 @@ def main():
     a.add_argument("--plan-only", action="store_true")
     a.add_argument("--nobrand", action="store_true")
     a.add_argument("--sponsors", default=None, help="'auto' or comma-separated logo paths")
+    a.add_argument("--word", default=None, help="force a specific word pop instead of rotating")
     s = sub.add_parser("stitch", help="auto-stitch every clip in a folder into one edit")
     s.add_argument("--dir", default="footage", help="folder of clips (default: footage)")
     s.add_argument("--music", default=None, help="track name, or omit for auto-pick")
@@ -466,6 +485,7 @@ def main():
     s.add_argument("--plan-only", action="store_true")
     s.add_argument("--nobrand", action="store_true")
     s.add_argument("--sponsors", default=None, help="'auto' or comma-separated logo paths")
+    s.add_argument("--word", default=None, help="force a specific word pop instead of rotating")
     args = ap.parse_args()
     if args.cmd == "analyze":
         sys.exit(cmd_analyze(args))

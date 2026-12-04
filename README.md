@@ -3,6 +3,22 @@
 Action-sports video pipeline — drop footage in `clips/`, say what you want,
 get finished branded videos in `output/`.
 
+## Rotating brand word pops
+
+Every cut gets a **different** `///` word instead of reusing ADRENALINE. The
+pool comes from `branding/brand.json` → `taglines.words` (sourced from
+https://www.monitorgear.me):
+
+`ADRENALINE · CHALLENGES · ADVENTURE · EXPLORATION · FREEDOM · UNLEASH ·
+EXPERIENCE · ELEVATE · THRILLS · ELEVATE YOUR THRILLS · WHERE FEAR MEETS FUN ·
+UNLEASH YOUR INNER MAVERICK`
+
+- A persistent cursor (`tools/edits/.word_rotation.json`) advances on each
+  render and never repeats the previous word.
+- Works for `auto`, `stitch` and hand-pinned plans (`build`).
+- Long taglines wrap onto up to 3 centered lines, keeping the lime `///` accent.
+- Override for a specific cut: `--word "FREEDOM"` on any command.
+
 ## GUI (Windows 11)
 
 Double-click **`Maverick Edit Engine.bat`** in this folder. No install needed —

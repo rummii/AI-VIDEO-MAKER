@@ -337,18 +337,12 @@ def build_plan(clip_paths, track_name, track, D, seed=None):
     total = sum(x.get("dur", 0) if x.get("kind") in ("black", "noise")
                 else (x["end"] - x["start"]) / x.get("speed", 1.0) for x in shots)
 
-    # overlays: dark intro card, one brand word pop in the money hold, URL outro
+    # overlays: dark intro card, one rotating brand word pop, URL outro
     intro_dur = snapped[1]
     money_start_d = snapped[money_i]
     money_end_d = snapped[money_i + 1]
-    words = None
-    try:
-        brand = json.load(open(os.path.join(ROOT, "branding", "brand.json")))
-        words = list(brand["taglines"]["words"]) + list(brand["taglines"].get("alt", []))
-    except Exception:
-        words = ["ADRENALINE", "ADVENTURE"]
-    import random
-    word = random.choice(words)
+    import word_rotation
+    word = word_rotation.choose_word()
     w_start = min(money_start_d + 1.0, money_end_d - 3.0)
     overlays = [
         {"kind": "intro_dark", "start": 0.0, "end": round(intro_dur, 3)},
