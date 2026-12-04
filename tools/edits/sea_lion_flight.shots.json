@@ -1,0 +1,103 @@
+{
+  "name": "sea_lion_flight",
+  "style": "siruma",
+  "music_start": 0.0,
+  "notes": "Hand-pinned 1.0x, exact 120s, Sea Lion drop on money hold, rotating word pop",
+  "shots": [
+    {
+      "kind": "black",
+      "dur": 2.4,
+      "note": "intro"
+    },
+    {
+      "kind": "noise",
+      "dur": 0.5,
+      "note": "glitch"
+    },
+    {
+      "clip": "footage/IMG_5761+00-00-27.315-00-03-02.100.MOV",
+      "start": 2.0,
+      "end": 12.0,
+      "speed": 1.0,
+      "note": "action - rigging / launch"
+    },
+    {
+      "clip": "footage/IMG_5761+00-00-27.315-00-03-02.100.MOV",
+      "start": 18.0,
+      "end": 22.55,
+      "speed": 1.0,
+      "note": "scenic - canopy up"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_5761+00-00-27.315-00-03-02.100.MOV",
+      "zoom": 2.6,
+      "start": 20.0,
+      "end": 20.4,
+      "speed": 1.0,
+      "note": "burst1"
+    },
+    {
+      "kind": "black",
+      "dur": 0.15,
+      "note": "flash"
+    },
+    {
+      "clip": "footage/IMG_5761+00-00-27.315-00-03-02.100.MOV",
+      "start": 30.0,
+      "end": 78.85,
+      "speed": 1.0,
+      "note": "MONEY - red canopy over bay"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_5761+00-00-27.315-00-03-02.100.MOV",
+      "zoom": 2.6,
+      "start": 45.0,
+      "end": 45.4,
+      "speed": 1.0,
+      "note": "burst2"
+    },
+    {
+      "clip": "footage/IMG_5761+00-00-27.315-00-03-02.100.MOV",
+      "start": 85.0,
+      "end": 103.0,
+      "speed": 1.0,
+      "note": "coastal flight"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_5761+00-00-27.315-00-03-02.100.MOV",
+      "zoom": 2.6,
+      "start": 95.0,
+      "end": 95.35,
+      "speed": 1.0,
+      "note": "burst3"
+    },
+    {
+      "clip": "footage/IMG_5761+00-00-27.315-00-03-02.100.MOV",
+      "start": 110.0,
+      "end": 144.4,
+      "speed": 1.0,
+      "note": "final glide / outro"
+    }
+  ],
+  "overlays": [
+    {
+      "kind": "intro_dark",
+      "start": 0.0,
+      "end": 2.4
+    },
+    {
+      "kind": "word",
+      "text": "ADRENALINE",
+      "start": 18.5,
+      "end": 21.5
+    },
+    {
+      "kind": "outro_url",
+      "start": 116.0,
+      "end": 120.0
+    }
+  ]
+}
