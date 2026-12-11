@@ -1,0 +1,276 @@
+{
+  "name": "realest_thought",
+  "style": "siruma-beat-synced",
+  "music_start": 43.14,
+  "notes": "120s road-trip edit, every cut on the 117.5 BPM grid (0.511s); drop 54.99s on coastal money hold; no slow motion",
+  "shots": [
+    {
+      "kind": "black",
+      "dur": 2.534,
+      "note": "intro card"
+    },
+    {
+      "kind": "noise",
+      "dur": 0.998,
+      "note": "glitch"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3748.MP4",
+      "start": 3.0,
+      "end": 7.482,
+      "speed": 1.0,
+      "note": "opening - gear in pickup"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3749.MP4",
+      "start": 1.0,
+      "end": 4.993,
+      "speed": 1.0,
+      "note": "dirt road, green fields"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3759.MOV",
+      "start": 2.0,
+      "end": 6.017,
+      "speed": 1.0,
+      "note": "village ride"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3760.MOV",
+      "start": 2.0,
+      "end": 5.507,
+      "speed": 1.0,
+      "note": "group ride"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_3764.MOV",
+      "start": 2.0,
+      "end": 3.486,
+      "speed": 1.0,
+      "note": "sky burst",
+      "zoom": 2.6
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3762.MOV",
+      "start": 5.0,
+      "end": 11.501,
+      "speed": 1.0,
+      "note": "coastal dirt road tease"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_3789.MOV",
+      "start": 1.0,
+      "end": 3.508,
+      "speed": 1.0,
+      "note": "billiards texture",
+      "zoom": 2.6
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3748.MP4",
+      "start": 12.0,
+      "end": 16.505,
+      "speed": 1.0,
+      "note": "truck, second pass"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3759.MOV",
+      "start": 7.0,
+      "end": 10.994,
+      "speed": 1.0,
+      "note": "village, second pass"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3764.MOV",
+      "start": 0.5,
+      "end": 3.495,
+      "speed": 1.0,
+      "note": "sky / clouds"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3760.MOV",
+      "start": 6.0,
+      "end": 11.015,
+      "speed": 1.0,
+      "note": "riders on open road"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3749.MP4",
+      "start": 4.0,
+      "end": 6.578,
+      "speed": 1.0,
+      "note": "truck in the field"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_3789.MOV",
+      "start": 3.0,
+      "end": 4.997,
+      "speed": 1.0,
+      "note": "pool texture",
+      "zoom": 2.6
+    },
+    {
+      "kind": "black",
+      "dur": 1.486,
+      "note": "flash before drop"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3762.MOV",
+      "start": 12.0,
+      "end": 32.921,
+      "speed": 1.0,
+      "note": "MONEY - coastal ride long hold"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_3789.MOV",
+      "start": 2.0,
+      "end": 3.022,
+      "speed": 1.0,
+      "note": "post-drop burst",
+      "zoom": 2.6
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3779.MOV",
+      "start": 1.0,
+      "end": 5.992,
+      "speed": 1.0,
+      "note": "seaside resort"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3748.MP4",
+      "start": 25.0,
+      "end": 29.992,
+      "speed": 1.0,
+      "note": "truck, highway"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3759.MOV",
+      "start": 10.0,
+      "end": 14.017,
+      "speed": 1.0,
+      "note": "village ride, late"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3764.MOV",
+      "start": 4.0,
+      "end": 6.996,
+      "speed": 1.0,
+      "note": "clouds, late"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3762.MOV",
+      "start": 35.0,
+      "end": 39.992,
+      "speed": 1.0,
+      "note": "coastal road, late"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3760.MOV",
+      "start": 9.0,
+      "end": 13.505,
+      "speed": 1.0,
+      "note": "riders, late"
+    },
+    {
+      "kind": "texture",
+      "clip": "footage/IMG_3789.MOV",
+      "start": 0.5,
+      "end": 2.497,
+      "speed": 1.0,
+      "note": "pool texture, late",
+      "zoom": 2.6
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3779.MOV",
+      "start": 12.0,
+      "end": 17.015,
+      "speed": 1.0,
+      "note": "resort, late"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3748.MP4",
+      "start": 45.0,
+      "end": 48.994,
+      "speed": 1.0,
+      "note": "truck, final"
+    },
+    {
+      "kind": "clip",
+      "clip": "footage/IMG_3762.MOV",
+      "start": 36.0,
+      "end": 43.961,
+      "speed": 1.0,
+      "note": "final glide to outro"
+    }
+  ],
+  "overlays": [
+    {
+      "kind": "intro_dark",
+      "start": 0.0,
+      "end": 2.56
+    },
+    {
+      "kind": "word",
+      "text": "FREEDOM",
+      "start": 55.49,
+      "end": 58.49
+    },
+    {
+      "kind": "word",
+      "text": "UNLEASH",
+      "start": 74.839,
+      "end": 77.839
+    },
+    {
+      "kind": "word",
+      "text": "WHERE FEAR MEETS FUN",
+      "start": 112.339,
+      "end": 115.339
+    },
+    {
+      "kind": "outro_url",
+      "start": 116.0,
+      "end": 120.0
+    }
+  ],
+  "sfx": [
+    {
+      "file": "assets/sfx/riser.wav",
+      "start": 52.39,
+      "gain_db": -9
+    },
+    {
+      "file": "assets/sfx/impact.wav",
+      "start": 54.99,
+      "gain_db": -7
+    },
+    {
+      "file": "assets/sfx/impact.wav",
+      "start": 74.539,
+      "gain_db": -12
+    }
+  ],
+  "word_rotated": true
+}
